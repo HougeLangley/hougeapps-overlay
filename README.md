@@ -12,7 +12,7 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 - **自动巡检跟版**：每日全仓四路巡检 + 快照包专属监检（见「维护说明」）；编译失败的版本不会进入仓库
 - **不维护内核包**：内核相关包（liquorix-sources、xanmod 等）已全部移除，请使用主树或专门的内核 overlay
 
-## 包含的包（18 个）
+## 包含的包（19 个）
 
 ### Caelestia 桌面套件（9 个）
 
@@ -39,13 +39,14 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 | `sys-libs/libzypp` | 17.38.17 / 17.38.18 | openSUSE 包管理库 |
 | `sys-apps/zypper` | 1.14.102 / 1.14.103 | openSUSE 包管理器 CLI |
 
-### 与主树同名的包（自主维护，3 个）
+### 与主树同名的包（自主维护，4 个）
 
 | 包 | 版本 | 说明 |
 | :--- | :--- | :--- |
 | `games-util/gamemode` | 1.8.2 | 自主维护；主树版本仅作对照参考 |
 | `media-libs/rtmidi` | 6.0.0 / 6.1.0 | 自主维护；6.1.0 起改用 GitHub release 附件 tarball（官网 release/ 目录停在 6.0.0） |
 | `net-misc/zerotier` | 1.16.2 | 自主维护；领先主树（1.16.0-r2 的 Cargo.lock 钉 openssl-sys 0.9.109，不支持系统 OpenSSL 4.1.0；1.16.2 自带 0.9.116 原生支持零补丁）。crate 供应走上游维护者的 gitlab 预打包 tarball |
+| `media-libs/virglrenderer` | 1.3.0-r1 | 自主维护；复刻主树 1.3.0 配方（含 glibc 2.43、x86 格式串两枚发行版补丁），另回移上游 MR !1610 的 venus-ring 三补丁（vtest 线程池 / ring notify / ring monitor 虚假唤醒处理），修 Venus 虚拟机 ring 卡死。上游在 freedesktop GitLab 发 tag（`virglrenderer-X.Y.Z`）；!1610 并入正式 release 后三补丁随之退役 |
 
 ### 影分身包（gentoo 修复回移，2 个）
 
@@ -121,16 +122,17 @@ caelestia install
 - **有 release 的包**：上游发布新 tag/release 后跟版（自动巡检驱动，通常当天完成）
 - **滚动上游的包**：锚定 commit 快照（`material-symbols` 跟随 `variablefont/` 最新 commit；`m3shapes` 在有新 commit 且距上次 ebuild 变更 ≥7 天时做 `-rN+1`）
 - **上游首次出现 tag 时**：快照包立即迁移回 tag 锚定（不受周期窗口约束）
+- **带回移补丁的包**（virglrenderer 的 MR !1610 三补丁）：上游发新版先判定补丁是否已并入该 tag，已并入则退役对应补丁再 bump
 
 ### 自动巡检（已落地）
 
 | 机制 | 频率 | 作用 |
 | :--- | :--- | :--- |
-| `deep-check.py` 全仓深度巡检 | 每日 09:00 | 四路合围：tags 全量 / GitHub releases 暗渠道 / commit 快照 / 主树·guru·hyproverlay 对照；外加「仓库里有包但清单没盯」的完整性自检与影分身包退役监视 |
+| `deep-check.py` 全仓深度巡检 | 每日 09:00 | 四路合围：tags 全量（GitHub 与 GitLab 上游都盯）/ GitHub releases 暗渠道 / commit 快照 / 主树·guru·hyproverlay 对照；外加「仓库里有包但清单没盯」的完整性自检、**README 与实物一致性自检**（表格收录 / 版本列 / 包·category·ebuild 计数）与影分身包退役监视 |
 | `m3shapes-check.py` 专属监检 | 每 2 天 | 输出确定性事实 + `ACTION` 裁决（tag 迁移 / `-rN` 快照 bump / 仅报告 / 无动作） |
 | 静默死亡哨兵（`no_agent` 脚本） | 每日 14:00 | 检查当天巡检是否产出结果文件；**无产出即告警**（防止巡检被截断后无人知晓） |
 
-巡检脚本**动态读取 ebuild 文件名取版本**（不硬编码），因此 bump 后无需维护脚本。全部 ✅ 时静默；发现更新则自动执行「改 ebuild → 编译验证 → 提交 → 推送 → 本机 `emerge --sync`」并在编译失败时停手等人工；有包没被清单盯上会立即报警，杜绝「新包成为巡检盲区」。
+巡检脚本**动态读取 ebuild 文件名取版本**（不硬编码），因此 bump 后无需维护脚本。全部 ✅ 时静默；发现更新则自动执行「改 ebuild → 编译验证 → 提交 → 推送 → 本机 `emerge --sync`」并在编译失败时停手等人工；有包没被清单盯上会立即报警，杜绝「新包成为巡检盲区」。**新包入库当天必须同步 README 表格与三项计数**（第 0.2 节程序化核对，漏了即 ⚠️）；非 GitHub 上游（如 GitLab 的 virglrenderer）在清单里写完整 git URL 即可纳入 tags 巡检。
 
 ### ebuild 质量约定
 
@@ -153,7 +155,7 @@ caelestia install
 | `manifest-hashes` | `BLAKE2B SHA512`（`manifest-required-hashes = BLAKE2B`）|
 | `profile-formats` | `portage-2 profile-set` |
 | `sign-commits` | `true`（仅对 rsync 镜像生成有意义；git sync 不校验签名）|
-| 结构 | 18 个包 / 13 个 category / 26 个 ebuild |
+| 结构 | 19 个包 / 13 个 category / 27 个 ebuild |
 | 许可 | 本仓库自身 GPL-3.0；各包版权与许可见其 ebuild 的 `LICENSE` 与上游项目 |
 
 ## 问题反馈
