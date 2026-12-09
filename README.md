@@ -142,6 +142,7 @@ caelestia install
 - **构建期不联网**：需联网的上游行为显式处理（`materialyoucolor` 依赖 sdist 内 vendor 的 C++ 源；`m3shapes` 显式传 `-DINSTALL_QMLDIR` 修正 QML 安装落点）
 - **全系统 LTO 用户注意**：`media-libs/libcava` 的 ebuild 自带 `filter-lto`（其 `.incbin` 着色器内嵌在 LTO 链接期会失败），全局 `-flto` 构建无需额外处理
 - **历史不改写**：已推送的 commit 绝不 amend，追加改动一律新开 commit
+- **提交签名**：本仓库的 git 提交以 SSH 签名（`gpg.format=ssh`，专用 ed25519 签名密钥，公钥登记为 GitHub Signing Key）。密钥只用于签名、不具登录权限；无口令是为了自动巡检的无人值守提交同样能签名
 
 ## 仓库元信息
 
@@ -154,7 +155,8 @@ caelestia install
 | `thin-manifests` | `true` |
 | `manifest-hashes` | `BLAKE2B SHA512`（`manifest-required-hashes = BLAKE2B`）|
 | `profile-formats` | `portage-2 profile-set` |
-| `sign-commits` | `true`（仅对 rsync 镜像生成有意义；git sync 不校验签名）|
+| `sign-commits` | `true`（Gentoo 的 Manifest 签名约定，仅对 rsync 镜像生成有意义；git sync 不校验）|
+| 提交签名 | git 提交使用 **SSH 签名**（专用 ed25519 签名密钥，登记为 GitHub Signing Key，GitHub 上显示 Verified）|
 | 结构 | 19 个包 / 13 个 category / 27 个 ebuild |
 | 许可 | 本仓库自身 GPL-3.0；各包版权与许可见其 ebuild 的 `LICENSE` 与上游项目 |
 
