@@ -10,8 +10,10 @@ HOMEPAGE="https://github.com/caelestia-dots/shell"
 
 # m3shapes：上游 2.4.0 起（PR #1909）拆分为独立 QML 模块，由 gui-libs/m3shapes
 # 提供（usr/lib64/qt6/qml/M3Shapes），不再随本包 FetchContent 构建。
-# v2.4.0 tag 的完整 commit：上游 CMake 需要 GIT_REVISION，tarball 无 .git
-GIT_REV="24aa15eefdb146350d2548c0a015b04eddbd1008"
+# v2.6.0 tag 的完整 commit：上游 CMake 需要 GIT_REVISION，tarball 无 .git
+# 2.6.0 起上游新增 daemons/ 目录（电池/游戏模式/空闲抑制/快捷键），
+# 已由上游 CMake 的 install(DIRECTORY ...) 覆盖，ebuild 无需额外处理
+GIT_REV="e357dfb27efd6fdc1313cf6f39e6003df4429a3b"
 
 SRC_URI="https://github.com/caelestia-dots/shell/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/shell-${PV}"
@@ -54,16 +56,11 @@ RDEPEND="
 "
 BDEPEND="virtual/pkgconfig"
 
-# Qt 6.11 收紧头文件间接 include：补 QQmlEngine/QJSEngine/QVariant 显式声明
-# （iutils.hpp 的 create() 签名与 fontbuilder 的 QVariantMap 依赖旧式间接 include）
-PATCHES=( "${FILESDIR}/${P}-qt611-includes.patch" )
-
 src_configure() {
 	local mycmakeargs=(
 		-DVERSION="${PV}"
 		-DGIT_REVISION="${GIT_REV}"
 		-DDISTRIBUTOR="Gentoo (local overlay)"
-		-DFETCHCONTENT_SOURCE_DIR_M3SHAPES_EXTERNAL="${WORKDIR}/m3shapes-${M3SHAPES_REV}"
 		# 上游依赖 PCH 提供 qobject/qstring/qqmlengine/qvariant/qtimer/qpointer 等头，
 		# 源码不显式 include；Gentoo eclass 默认禁用 PCH 会导致编译失败，必须恢复
 		-DCMAKE_DISABLE_PRECOMPILE_HEADERS=OFF
