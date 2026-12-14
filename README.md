@@ -21,7 +21,7 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 | `gui-apps/caelestia-shell` | 2.5.0 / 2.6.0 | Caelestia 的 quickshell 配置（bar/启动器/通知中心/OSD 等）；2.6.0 起随包安装 daemons/（电池/游戏模式/空闲抑制/快捷键） |
 | `gui-apps/quickshell` | 0.3.1 / 0.3.2 | Qt/QML 桌面 shell 工具包（Caelestia 的运行时）；携带 strict-aliasing 补丁 |
 | `gui-libs/m3shapes` | 1.0.0-r2 | Material 3 形状 QML 模块。上游 2.4.0 起（PR #1909）从 shell 拆为独立依赖，本包以 commit 快照跟随滚动上游 |
-| `app-misc/caelestia-cli` | 1.1.2 / 1.1.3 | Caelestia 命令行工具（壁纸/配色/screenshot/安装器） |
+| `app-misc/caelestia-cli` | 1.1.3 / 1.1.4 | Caelestia 命令行工具（壁纸/配色/screenshot/安装器）；1.1.4 起支持视频壁纸（运行时需 ffmpeg） |
 | `media-libs/libcava` | 1.0.0 | CAVA 音频可视化库（quickshell 音频模块后端）；仅构建共享库，各 input 后端跟随系统 USE |
 | `dev-python/materialyoucolor` | 3.1.0 | Material You 动态取色库（壁纸配色引擎）；sdist 已 vendor 全部 C++ 源，构建不联网 |
 | `media-sound/pwvucontrol` | 0.5.3-r1 | PipeWire 音量控制面板；`-r1` 用于适配上游 2026-08 retag 的 0.5.3（Cargo.lock 全量 bump） |
