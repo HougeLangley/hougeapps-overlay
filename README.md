@@ -35,7 +35,7 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 | 包 | 版本 | 说明 |
 | :--- | :--- | :--- |
 | `app-arch/zchunk` | 1.5.4 / 1.5.5 | 高效增量压缩格式（libsolv 依赖） |
-| `sys-libs/libsolv` | 0.7.40 / 0.7.41 | SAT 依赖求解库（libzypp 依赖） |
+| `sys-libs/libsolv` | 0.7.41 / 0.7.42 | SAT 依赖求解库（libzypp 依赖） |
 | `sys-libs/libzypp` | 17.38.18 / 17.38.19 | openSUSE 包管理库 |
 | `sys-apps/zypper` | 1.14.102 / 1.14.103 | openSUSE 包管理器 CLI |
 
