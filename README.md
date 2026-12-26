@@ -23,7 +23,7 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 | `gui-libs/m3shapes` | 1.0.0-r2 | Material 3 形状 QML 模块。上游 2.4.0 起（PR #1909）从 shell 拆为独立依赖，本包以 commit 快照跟随滚动上游 |
 | `app-misc/caelestia-cli` | 1.1.3 / 1.1.4 | Caelestia 命令行工具（壁纸/配色/screenshot/安装器）；1.1.4 起支持视频壁纸（运行时需 ffmpeg） |
 | `media-libs/libcava` | 1.0.0 | CAVA 音频可视化库（quickshell 音频模块后端）；仅构建共享库，各 input 后端跟随系统 USE |
-| `dev-python/materialyoucolor` | 3.1.0 | Material You 动态取色库（壁纸配色引擎）；sdist 已 vendor 全部 C++ 源，构建不联网 |
+| `dev-python/materialyoucolor` | 3.1.0 / 3.1.2 | Material You 动态取色库（壁纸配色引擎）；sdist 已 vendor 全部 C++ 源，构建不联网 |
 | `media-sound/pwvucontrol` | 0.5.3-r1 | PipeWire 音量控制面板；`-r1` 用于适配上游 2026-08 retag 的 0.5.3（Cargo.lock 全量 bump） |
 | `media-fonts/rubik` | 2.3.0 | Rubik 可变字体（Caelestia 默认字体）；上游无 git tag，锚定 AUR `ttf-rubik-vf` 所用同一 commit |
 | `media-fonts/material-symbols` | 4.0.0_p20261023 | Material Symbols Rounded 可变图标字体；上游为「4.0.0 tag + master 滚动」节奏，本包锚定 `variablefont/` 目录最新 commit |
@@ -157,7 +157,7 @@ caelestia install
 | `profile-formats` | `portage-2 profile-set` |
 | `sign-commits` | `true`（Gentoo 的 Manifest 签名约定，仅对 rsync 镜像生成有意义；git sync 不校验）|
 | 提交签名 | git 提交使用 **SSH 签名**（专用 ed25519 签名密钥，登记为 GitHub Signing Key，GitHub 上显示 Verified）|
-| 结构 | 19 个包 / 13 个 category / 27 个 ebuild |
+| 结构 | 19 个包 / 13 个 category / 28 个 ebuild |
 | 许可 | 本仓库自身 GPL-3.0；各包版权与许可见其 ebuild 的 `LICENSE` 与上游项目 |
 
 ## 问题反馈
