@@ -12,16 +12,17 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 - **自动巡检跟版**：每日全仓四路巡检 + 快照包专属监检（见「维护说明」）；编译失败的版本不会进入仓库
 - **不维护内核包**：内核相关包（liquorix-sources、xanmod 等）已全部移除，请使用主树或专门的内核 overlay
 
-## 包含的包（19 个）
+## 包含的包（21 个）
 
-### Caelestia 桌面套件（9 个）
+### Caelestia 桌面套件（10 个）
 
 | 包 | 版本 | 说明 |
 | :--- | :--- | :--- |
-| `gui-apps/caelestia-shell` | 2.5.0 / 2.6.0 | Caelestia 的 quickshell 配置（bar/启动器/通知中心/OSD 等）；2.6.0 起随包安装 daemons/（电池/游戏模式/空闲抑制/快捷键） |
+| `gui-apps/caelestia-shell` | 2.6.0 / 2.7.0 | Caelestia 的 quickshell 配置（bar/启动器/通知中心/OSD 等）；2.6.0 起随包安装 daemons/；2.7.0 起 scheme/通知等迁入 gui-libs/caelestia-lib |
 | `gui-apps/quickshell` | 0.3.1 / 0.3.2 | Qt/QML 桌面 shell 工具包（Caelestia 的运行时）；携带 strict-aliasing 补丁 |
 | `gui-libs/m3shapes` | 1.0.0-r2 | Material 3 形状 QML 模块。上游 2.4.0 起（PR #1909）从 shell 拆为独立依赖，本包以 commit 快照跟随滚动上游 |
-| `app-misc/caelestia-cli` | 1.1.3 / 1.1.4 | Caelestia 命令行工具（壁纸/配色/screenshot/安装器）；1.1.4 起支持视频壁纸（运行时需 ffmpeg） |
+| `gui-libs/caelestia-lib` | 0.1.0 | Caelestia 共享 C++ 库（shell 2.7 / cli 2.0 起的公共运行时：配置/IPC/配色/壁纸/主题/包管理）；安装 Caelestia.Ipc QML 模块；m3colours 经 SRC_URI 预取离线构建；不安装免口令 sudoers 规则 |
+| `app-misc/caelestia-cli` | 1.1.4 / 2.0.0 | Caelestia 命令行工具（壁纸/配色/screenshot/安装器等）；1.1.4 起支持视频壁纸；2.0.0 起由 Python 重写为 C++（依赖 caelestia-lib + ftxui） |
 | `media-libs/libcava` | 1.0.0 | CAVA 音频可视化库（quickshell 音频模块后端）；仅构建共享库，各 input 后端跟随系统 USE |
 | `dev-python/materialyoucolor` | 3.1.0 / 3.1.2 | Material You 动态取色库（壁纸配色引擎）；sdist 已 vendor 全部 C++ 源，构建不联网 |
 | `media-sound/pwvucontrol` | 0.5.3-r1 | PipeWire 音量控制面板；`-r1` 用于适配上游 2026-08 retag 的 0.5.3（Cargo.lock 全量 bump） |
@@ -29,6 +30,12 @@ Houge 的个人 Gentoo overlay。以 **[Caelestia](https://github.com/caelestia-
 | `media-fonts/material-symbols` | 4.0.0_p20261023 | Material Symbols Rounded 可变图标字体；上游为「4.0.0 tag + master 滚动」节奏，本包锚定 `variablefont/` 目录最新 commit |
 
 > **注意**：Caelestia 全家桶依赖 Hyprland 合成器，本仓库**不提供** Hyprland——请从官方 [hyproverlay](https://github.com/hyprwm/hyprland-gentoo) 安装。
+
+### 其他依赖（1 个）
+
+| 包 | 版本 | 说明 |
+| :--- | :--- | :--- |
+| `dev-cpp/ftxui` | 7.0.3 | C++ 终端 UI 库（caelestia-cli 2.0 起的 TUI 依赖）；主树未收录 |
 
 ### openSUSE 打包工具链（4 个）
 
@@ -157,7 +164,7 @@ caelestia install
 | `profile-formats` | `portage-2 profile-set` |
 | `sign-commits` | `true`（Gentoo 的 Manifest 签名约定，仅对 rsync 镜像生成有意义；git sync 不校验）|
 | 提交签名 | git 提交使用 **SSH 签名**（专用 ed25519 签名密钥，登记为 GitHub Signing Key，GitHub 上显示 Verified）|
-| 结构 | 19 个包 / 13 个 category / 28 个 ebuild |
+| 结构 | 21 个包 / 14 个 category / 30 个 ebuild |
 | 许可 | 本仓库自身 GPL-3.0；各包版权与许可见其 ebuild 的 `LICENSE` 与上游项目 |
 
 ## 问题反馈
